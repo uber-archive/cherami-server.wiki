@@ -19,6 +19,23 @@ For a large scale deployment, you need to plan the number of instances and the p
 2. The metadata Cassandra deployment should run on dedicated machines.
 3. You may want to separate out input and output roles, as they may contend on memory, CPU and network resources (in that order)
 
-# Configuration
+# Example to deploy Cherami in a small cluster of 5 machines
 
-# Example to deploy Cherami in a small cluster of EC2 machines
+Preparation: edit config/cluster.yaml to modify some values:
+
+ringhost IPs:...
+cassandra IPs:
+UUIDs 
+storage directories
+
+Setup Cassandra schema (for new cassandra deployment only. To upgrade schema, use `cherami-cassandra-tool`):
+1. run clients/metadata/schema/metadata_keyspace.cql against your cassandra using cqlsh. You may want to adjust the replication factor.
+`cqlsh $ip -f clients/metadata/schema/metadata_keyspace.cql`
+
+2. run clients/metadata/schema/metadata.cql against your cassandra using cqlsh.
+
+`cqlsh $ip -k cherami -f clients/metadata/schema/metadata.cql`
+
+For each host:
+`CHERAMI_ENVIRONMENT=cluster ./cherami-server start all`
+
